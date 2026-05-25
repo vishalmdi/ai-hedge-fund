@@ -1,0 +1,25 @@
+name: Validate Skills
+
+on:
+  push:
+    paths:
+      - '**/SKILL.md'
+      - 'validate.py'
+  pull_request:
+    paths:
+      - '**/SKILL.md'
+      - 'validate.py'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Validate all skill files
+        run: python3 validate.py

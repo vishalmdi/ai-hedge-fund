@@ -1,0 +1,178 @@
+# AI Hedge Fund — Free Claude Skills
+
+**An AI investment committee for Claude.** 13 legendary investor frameworks + 5 system agents, all running on Claude. Free plan compatible. No API keys.
+
+## Install Everything — One Command
+
+```bash
+npx skills add vishalmdi/ai-hedge-fund --all -g
+```
+
+Then in Claude Code:
+
+```
+/warren-buffett     Analyze [stock name]
+/portfolio-manager  Synthesize the committee signals
+/risk-manager       Apply hard position limits
+```
+
+---
+
+## How It Works
+
+The committee runs in 4 steps:
+
+**1. Pick your investors** — run 2–13 investor skills on the same stock. Each produces a signal and a confidence score (0–100).
+
+**2. Synthesize** — `/portfolio-manager` computes a confidence-weighted consensus:
+```
+Weighted signal = Σ(signal × confidence) / Σ(confidence)
+Bullish = +1 · Neutral = 0 · Bearish = −1
+```
+The score maps to a position tier: Strong Bullish (up to 20%) → Contested (Hold) → Strong Bearish (Sell).
+
+**3. Risk check** — `/risk-manager` applies hard caps regardless of analyst votes: volatility limits, FCF flags, governance red flags, VaR limits.
+
+**4. Final decision** — `min(Portfolio Manager allocation, Risk Manager cap)`. The analysts control direction. The Risk Manager controls size.
+
+Full workflow documented in [`references/committee-workflow.md`](references/committee-workflow.md).
+
+---
+
+## The Roster
+
+### Investor Skills (13)
+
+| Skill | Investor | Framework |
+|-------|----------|-----------|
+| `/warren-buffett` | Warren Buffett | Moat analysis, owner earnings DCF, margin of safety |
+| `/ben-graham` | Benjamin Graham | Net-net, NCAV, balance sheet conservatism |
+| `/charlie-munger` | Charlie Munger | Mental models, ROIC, latticework of disciplines |
+| `/peter-lynch` | Peter Lynch | GARP, PEG ratio, ten-bagger pattern recognition |
+| `/phil-fisher` | Philip Fisher | Scuttlebutt, 15-point qualitative quality screen |
+| `/bill-ackman` | Bill Ackman | Activist value, concentrated positions, sum-of-parts |
+| `/mohnish-pabrai` | Mohnish Pabrai | Dhandho, asymmetric payoff, cloning |
+| `/aswath-damodaran` | Aswath Damodaran | Narrative + numbers DCF, valuation discipline |
+| `/cathie-wood` | Cathie Wood | Disruptive innovation, platform economics, 5-year horizon |
+| `/stanley-druckenmiller` | Stanley Druckenmiller | Macro liquidity, momentum, asymmetric bets |
+| `/michael-burry` | Michael Burry | Deep value, balance sheet forensics, contrarian thesis |
+| `/nassim-taleb` | Nassim Taleb | Fragility, tail risk, antifragility, black swan positioning |
+| `/rakesh-jhunjhunwala` | Rakesh Jhunjhunwala | India macro, multi-bagger growth, long-term conviction |
+
+### System Agents (5)
+
+| Skill | Role |
+|-------|------|
+| `/portfolio-manager` | Aggregates investor signals → weighted consensus → position sizing |
+| `/risk-manager` | Hard position limits, VaR, drawdown control, veto authority |
+| `/sentiment-agent` | News sentiment, insider signals, short interest, NLP scoring |
+| `/fundamentals-agent` | Financial health score: profitability, growth, stability, efficiency |
+| `/valuation-agent` | Intrinsic value via DCF (owner earnings), Graham Number, EV/EBITDA |
+
+---
+
+## Quick Start
+
+### Claude Code
+
+```bash
+# 1. Install all 18 skills globally
+npx skills add vishalmdi/ai-hedge-fund --all -g
+
+# 2. Open Claude Code in any directory
+# 3. Run an investor skill — Claude will ask for the stock
+/warren-buffett
+/cathie-wood
+
+# 4. Run the committee synthesis
+/portfolio-manager
+
+# 5. Apply risk limits
+/risk-manager
+```
+
+### Claude Web
+
+1. Download the `.skill` files from [Releases](https://github.com/vishalmdi/ai-hedge-fund/releases)
+2. Open [claude.ai](https://claude.ai) → hamburger menu → **Customize Claude**
+3. Upload the `.skill` files you want
+4. Start a new chat and type the stock name — Claude activates the framework automatically
+
+---
+
+## Sample Prompts
+
+**Start a committee analysis (Claude Code):**
+```
+/warren-buffett
+/cathie-wood
+/ben-graham
+Analyze NSE: ZOMATO. Signal (Bullish / Bearish / Neutral) and confidence 0–100.
+```
+
+**Synthesize and size the position:**
+```
+/portfolio-manager
+Portfolio ₹10 lakhs. No existing position. Current drawdown: 0%. Synthesize the signals above.
+```
+
+**Apply risk limits:**
+```
+/risk-manager
+Assess ZOMATO. Apply all hard caps and output a risk color.
+```
+
+**Claude Web version:**
+```
+Analyze NSE: ZOMATO as Warren Buffett, Cathie Wood, and Ben Graham.
+Each should produce: Signal (Bullish / Bearish / Neutral) + Confidence (0–100) + 2-sentence reasoning.
+Then run /portfolio-manager: Portfolio ₹10L. No position. Drawdown 0%.
+```
+
+---
+
+## Data Sources — Free Only
+
+All skills use only free, publicly available data. No API keys, no subscriptions.
+
+**India stocks:** stockanalysis.com · Groww · Tickertape · Screener.in · BSE/NSE
+**Global stocks:** Yahoo Finance · finviz · stockanalysis.com · macrotrends · SEC EDGAR
+
+Full protocol: [`references/data-sources.md`](references/data-sources.md)
+
+---
+
+## Install Options
+
+**All 18 skills (recommended):**
+```bash
+npx skills add vishalmdi/ai-hedge-fund --all -g
+```
+
+**Specific skills only:**
+```bash
+npx skills add vishalmdi/ai-hedge-fund -s warren-buffett -s portfolio-manager -s risk-manager -g
+```
+
+**Verify installation:**
+```bash
+npx skills list
+```
+
+---
+
+## Contributing
+
+Proposing a new investor skill? See [CONTRIBUTING.md](CONTRIBUTING.md) or [open an issue](https://github.com/vishalmdi/ai-hedge-fund/issues/new/choose).
+
+Skill validation: `python3 validate.py`
+
+---
+
+## Disclaimer
+
+**For educational and informational purposes only.** This repository and its skills do not constitute financial advice, investment advice, or a recommendation to buy or sell any security. All analysis produced is illustrative. Do not make investment decisions based solely on AI-generated output. Past performance of any framework is not indicative of future results.
+
+---
+
+*Built by [Vishal Jaiswal](https://jaiswal-vishal.vercel.app) · [LinkedIn](https://linkedin.com/in/jaiswal-vishal)*
