@@ -244,4 +244,4 @@ Skill validation: `python3 validate.py`
 
 ---
 
-*Built by [Vishal Jaiswal](https://jaiswal-vishal.vercel.app) · [LinkedIn](https://linkedin.com/in/jaiswal-vishal)*
+*Built by [Vishal Jaiswal](https://jaiswal-vishal.vercel.app) · [LinkedIn](https://www.linkedin.com/in/vishal-jaiswal-analytics-leader/)*
