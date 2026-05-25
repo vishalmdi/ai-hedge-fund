@@ -102,31 +102,80 @@ npx skills add vishalmdi/ai-hedge-fund --all -g
 
 ## Sample Prompts
 
-**Start a committee analysis (Claude Code):**
+Skills work on any publicly traded stock — India (NSE/BSE), US, global.
+
+### 🇺🇸 US / Global Stocks
+
+**Value vs. Growth debate on NVIDIA:**
 ```
 /warren-buffett
 /cathie-wood
-/ben-graham
-Analyze NSE: ZOMATO. Signal (Bullish / Bearish / Neutral) and confidence 0–100.
+/michael-burry
+Analyze NASDAQ: NVDA. Signal (Bullish / Bearish / Neutral) and confidence 0–100.
 ```
 
-**Synthesize and size the position:**
+**Full Apple committee:**
+```
+/warren-buffett
+/charlie-munger
+/peter-lynch
+/nassim-taleb
+Analyze NASDAQ: AAPL. Signal + confidence 0–100 + 2-sentence reasoning each.
+```
+
+**Tesla — high conviction disagreement:**
+```
+/cathie-wood
+/ben-graham
+/nassim-taleb
+Analyze NASDAQ: TSLA. Signal + confidence + key risk.
+```
+
+**Synthesize + size position (US portfolio):**
 ```
 /portfolio-manager
-Portfolio ₹10 lakhs. No existing position. Current drawdown: 0%. Synthesize the signals above.
+Portfolio $100,000. No existing position. Drawdown 0%. Synthesize above signals.
 ```
 
 **Apply risk limits:**
 ```
 /risk-manager
-Assess ZOMATO. Apply all hard caps and output a risk color.
+Assess NVDA. Annualised volatility, FCF history, governance flags. Output risk color.
 ```
 
-**Claude Web version:**
+---
+
+### 🇮🇳 India Stocks
+
+**India tech + value committee on Zomato:**
 ```
-Analyze NSE: ZOMATO as Warren Buffett, Cathie Wood, and Ben Graham.
-Each should produce: Signal (Bullish / Bearish / Neutral) + Confidence (0–100) + 2-sentence reasoning.
-Then run /portfolio-manager: Portfolio ₹10L. No position. Drawdown 0%.
+/warren-buffett
+/cathie-wood
+/rakesh-jhunjhunwala
+Analyze NSE: ZOMATO. Signal + confidence 0–100.
+```
+
+**Deep value screen on HDFC Bank:**
+```
+/ben-graham
+/aswath-damodaran
+/mohnish-pabrai
+Analyze NSE: HDFCBANK. Signal + confidence + valuation summary.
+```
+
+**Full committee synthesis (India):**
+```
+/portfolio-manager
+Portfolio ₹10 lakhs. No existing position. Drawdown 0%. Synthesize above signals.
+```
+
+---
+
+### Claude Web version (any stock)
+```
+Analyze NASDAQ: NVDA as Warren Buffett, Cathie Wood, and Michael Burry.
+Each: Signal (Bullish / Bearish / Neutral) + Confidence (0–100) + 2-sentence reasoning.
+Then run /portfolio-manager: Portfolio $50,000. No position. Drawdown 0%.
 ```
 
 ---
