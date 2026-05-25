@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reliance Industries — AI Investment Committee Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EBD9;
+    --bg-card: #EDE4CF;
+    --bg-dark: #1C1408;
+    --accent-gold: #8B6914;
+    --accent-gold-light: #C49A27;
+    --accent-red: #C0392B;
+    --accent-green: #1A7A4A;
+    --text-dark: #1A0F00;
+    --text-mid: #4A3520;
+    --text-light: #8B7355;
+    --border: #D4B896;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F2EBD9;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+  }
+  .header-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .header-title span { color: var(--accent-gold); }
+  .header-sub { font-size: 13px; color: var(--text-light); }
+  .header-price-box {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: right;
+    min-width: 190px;
+  }
+  .price-label { font-size: 10px; color: #8B7355; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .price-value { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; color: #F2EBD9; line-height: 1; }
+  .price-change { font-size: 11px; color: #C0392B; margin-top: 4px; font-weight: 600; }
+  .price-date { font-size: 9px; color: #6B5740; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+  .snapshot-bar {
+    display: flex;
+    gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .snap-item {
+    flex: 1;
+    padding: 12px 14px;
+    border-right: 1px solid var(--border);
+  }
+  .snap-item:last-child { border-right: none; }
+  .snap-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 4px; }
+  .snap-value { font-size: 13px; font-weight: 700; color: var(--text-dark); font-family: 'JetBrains Mono', monospace; }
+  .snap-note { font-size: 9px; color: var(--text-light); margin-top: 2px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    margin-top: 32px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+  .investor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .investor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .investor-card-top {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .investor-emoji { font-size: 22px; margin-bottom: 8px; display: block; }
+  .investor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+  .investor-style { font-size: 10px; color: var(--text-light); font-style: italic; }
+  .investor-card-body { padding: 14px 16px; }
+  .framework-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 9px;
+    font-size: 10.5px;
+    color: var(--text-mid);
+    line-height: 1.45;
+  }
+  .framework-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold);
+    flex-shrink: 0;
+    padding-top: 1px;
+    min-width: 56px;
+  }
+  .investor-card-footer {
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .signal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .bearish { background: #FDE8E8; color: #C0392B; border: 1px solid #f5b7b7; }
+  .bullish { background: #E8F5EE; color: #1A7A4A; border: 1px solid #a3d9b8; }
+  .neutral { background: #FEF3CD; color: #8B6914; border: 1px solid #e8d28a; }
+  .confidence-box { text-align: right; }
+  .conf-label { font-size: 9px; color: #8B7355; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .conf-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F2EBD9;
+    line-height: 1;
+  }
+  .conf-unit { font-size: 11px; color: #8B7355; }
+  .key-insight {
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.55;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2A1E08;
+    font-style: italic;
+  }
+  .consensus-box {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .math-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold-light); margin-bottom: 12px; }
+  .math-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.75;
+  }
+  .math-line .lbl { color: var(--accent-gold-light); }
+  .math-line .val { color: #E8D880; }
+  .math-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #3D2E10;
+  }
+  .math-result .highlight { color: var(--accent-gold-light); }
+  .decision-section { display: flex; flex-direction: column; justify-content: center; }
+  .decision-verdict {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #6DC89A;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .decision-detail { font-size: 11px; color: #C4A97A; line-height: 1.6; }
+  .decision-detail strong { color: var(--accent-gold-light); }
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(196,154,39,0.08);
+    border: 1px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .tier-arrow { font-size: 20px; color: var(--accent-gold-light); }
+  .tier-text { font-size: 11px; color: #C4A97A; line-height: 1.45; }
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .risk-ok-box {
+    background: #E8F5EE;
+    border: 1px solid #1A7A4A;
+    border-left: 4px solid #1A7A4A;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-ok-title { font-size: 11px; font-weight: 700; color: #1A7A4A; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-ok-text { font-size: 10.5px; color: #1A5A30; line-height: 1.5; }
+  .risk-flag-box {
+    background: #FDE8E8;
+    border: 1px solid #C0392B;
+    border-left: 4px solid #C0392B;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-flag-title { font-size: 11px; font-weight: 700; color: #C0392B; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-flag-text { font-size: 10.5px; color: #7A2020; line-height: 1.5; }
+  .risk-neutral-box {
+    background: #FEF3CD;
+    border: 1px solid #8B6914;
+    border-left: 4px solid #8B6914;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-neutral-title { font-size: 11px; font-weight: 700; color: #8B6914; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-neutral-text { font-size: 10.5px; color: #5A4010; line-height: 1.5; }
+  .risk-verdict-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .risk-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .risk-dot.green { background: #1A7A4A; box-shadow: 0 0 12px rgba(26,122,74,0.5); }
+  .risk-verdict-text { flex: 1; }
+  .risk-verdict-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+  .risk-verdict-desc { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+  .risk-cap-box {
+    background: var(--bg-dark);
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .risk-cap-label { font-size: 9px; color: #8B7355; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .risk-cap-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #6DC89A;
+    line-height: 1;
+  }
+  .risk-cap-sub { font-size: 10px; color: #8B7355; margin-top: 2px; }
+  .signal-format-box {
+    background: var(--bg-dark);
+    border: 1px solid #3D2E10;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .sf-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); margin-bottom: 10px; }
+  .sf-kw { color: var(--accent-gold-light); font-weight: 600; }
+  .sf-val-bear { color: #E87070; }
+  .sf-val-bull { color: #6DC89A; }
+  .sf-comment { color: #5A4830; }
+  .page-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand { font-size: 11px; color: var(--text-light); font-weight: 600; }
+  .footer-disclaimer { font-size: 9.5px; color: #A09070; font-style: italic; max-width: 500px; text-align: right; line-height: 1.4; }
+  .install-bar {
+    background: var(--bg-dark);
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .install-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #8B7355; flex-shrink: 0; }
+  .install-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-gold-light);
+    font-weight: 600;
+    flex: 1;
+  }
+  .install-tag { font-size: 10px; color: #5A4830; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="header-left">
+    <div class="header-eyebrow">AI Investment Committee · Live Analysis</div>
+    <div class="header-title">Reliance<br><span>Industries</span></div>
+    <div class="header-sub">NSE: RELIANCE &nbsp;·&nbsp; 3 Investors &nbsp;·&nbsp; May 25, 2026</div>
+  </div>
+  <div class="header-price-box">
+    <div class="price-label">Closing Price</div>
+    <div class="price-value">₹1,367</div>
+    <div class="price-change">▼ −4.19% past year</div>
+    <div class="price-date">As of May 25, 2026 · NSE close</div>
+  </div>
+</div>
+
+<!-- SNAPSHOT BAR -->
+<div class="snapshot-bar">
+  <div class="snap-item">
+    <div class="snap-label">Market Cap</div>
+    <div class="snap-value">₹18.5T</div>
+    <div class="snap-note">India's largest company</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">P/E (TTM)</div>
+    <div class="snap-value">22.90×</div>
+    <div class="snap-note">Fwd P/E: 21.55×</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">FCF (TTM)</div>
+    <div class="snap-value">₹692B</div>
+    <div class="snap-note">P/FCF: 26.7×</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Revenue (TTM)</div>
+    <div class="snap-value">₹10,572B</div>
+    <div class="snap-note">O2C + Retail + Jio</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Net Margin</div>
+    <div class="snap-value">7.64%</div>
+    <div class="snap-note">Op. margin: 11.47%</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Beta</div>
+    <div class="snap-value">0.24</div>
+    <div class="snap-note">52W: ₹1,290 – ₹1,612</div>
+  </div>
+</div>
+
+<!-- INSTALL BAR -->
+<div class="install-bar">
+  <div class="install-label">Run This Analysis</div>
+  <div class="install-cmd">npx skills add vishalmdi/ai-hedge-fund --all -g</div>
+  <div class="install-tag">then /rakesh-jhunjhunwala · /aswath-damodaran · /mohnish-pabrai</div>
+</div>
+
+<!-- INVESTOR VOTES -->
+<div class="section-header">
+  <div class="section-label">Step 1 — The Committee Votes</div>
+</div>
+
+<div class="investor-grid">
+
+  <!-- RAKESH JHUNJHUNWALA -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🇮🇳</span>
+      <div class="investor-name">Rakesh Jhunjhunwala</div>
+      <div class="investor-style">India Macro · Multi-Bagger Growth · Long-Term Conviction</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Macro</span>
+        India at an inflection — $5T GDP target, 1.4B consumers moving to middle class. Reliance is the infrastructure of this growth.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Jio</span>
+        Jio has 500M+ subscribers and is expanding into financial services, commerce, and AI. The digital platform alone is worth ₹10T+.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Retail</span>
+        Reliance Retail: India's largest retailer, growing 15%+ annually. Omnichannel ambitions rival Amazon India. Deeply undervalued as a standalone.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Conviction</span>
+        Mukesh Ambani has delivered every strategic pivot: telecom disruption (2016), green energy ($75B commitment), new commerce.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">View</span>
+        At ₹1,367 with 3-year lag in price, this is a classic setup: great business, weak sentiment, India tailwind.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bullish">🟢 Bullish</div>
+        <div class="key-insight">"India will be the world's growth engine for 20 years. Reliance is India's most powerful private sector lever."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">78<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASWATH DAMODARAN -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">📊</span>
+      <div class="investor-name">Aswath Damodaran</div>
+      <div class="investor-style">Narrative + Numbers DCF · Valuation Discipline</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Segments</span>
+        O2C (refining): mature, capital-intensive, thin margins. Jio: growing, high-margin, subscriptions. Retail: high-volume, low-margin. Each needs a different discount rate.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">DCF</span>
+        Blended WACC ≈ 11% (India risk premium). FCF ₹692B. Growth: 12% for 5yr (Jio + Retail lifting blend), 5% terminal. Intrinsic value ≈ <strong>₹1,510–₹1,600</strong>.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Margin</span>
+        Current price ₹1,367 vs IV ₹1,510 = 10% margin of safety. Modest but positive. Not cheap, not expensive.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Risk</span>
+        Green energy capex (₹5T+) will weigh on FCF for 3–5 years. EBITDA growth must absorb this. Key execution risk.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Verdict</span>
+        Fairly valued with upside if Jio and Retail segments execute. A buy for patient investors; not a value screen stock.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bullish">🟢 Bullish</div>
+        <div class="key-insight">"The narrative is compelling and the numbers support it — barely. This is a story stock with a real balance sheet behind it."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">65<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOHNISH PABRAI -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🎯</span>
+      <div class="investor-name">Mohnish Pabrai</div>
+      <div class="investor-style">Dhandho · Asymmetric Payoff · Cloning</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Dhandho</span>
+        Dhandho principle: "Heads I win, tails I don't lose much." Reliance at P/E 22× with India macro tailwind fits this template.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Cloning</span>
+        India's largest institutional funds (HDFC AMC, SBI MF, LIC) hold Reliance as a core. Smart money validated. Cloning adds confidence.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Downside</span>
+        Beta 0.24. Stock already down 15% from 52W high. Downside from ₹1,367 appears limited — O2C alone provides a floor around ₹800–₹900.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Upside</span>
+        If Jio IPO and Retail IPO happen (speculated 2026–27), sum-of-parts valuation unlocks 40–60% upside from current price.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Verdict</span>
+        Strong Dhandho bet. Asymmetric: limited downside (O2C floor), meaningful upside (IPO unlock). Classic Pabrai setup.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bullish">🟢 Bullish</div>
+        <div class="key-insight">"The worst case is a decent business at a fair price. The best case is the Jio and Retail IPOs turn ₹1,367 into ₹2,200+."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">72<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- WEIGHTED CONSENSUS -->
+<div class="section-header">
+  <div class="section-label">Step 2 — Weighted Consensus</div>
+</div>
+
+<div class="consensus-box">
+  <div class="math-section">
+    <div class="math-title">Signal Computation</div>
+    <div class="math-line"><span class="lbl">Jhunjhunwala</span> Bullish (+1) × <span class="val">78</span> = +78</div>
+    <div class="math-line"><span class="lbl">Damodaran   </span> Bullish (+1) × <span class="val">65</span> = +65</div>
+    <div class="math-line"><span class="lbl">Pabrai      </span> Bullish (+1) × <span class="val">72</span> = +72</div>
+    <div class="math-line" style="margin-top:8px;color:#6B5740">─────────────────────────</div>
+    <div class="math-line"><span class="lbl">Numerator   </span> <span class="val">78 + 65 + 72 = +215</span></div>
+    <div class="math-line"><span class="lbl">Denominator </span> <span class="val">78 + 65 + 72 = 215</span></div>
+    <div class="math-result">Weighted Signal = <span class="highlight">+215 / 215 = +1.000</span></div>
+  </div>
+  <div class="decision-section">
+    <div class="decision-verdict">Strong Bullish</div>
+    <div class="decision-detail">
+      Score <strong>+1.000</strong> — unanimous committee agreement, all three investors bullish.<br>
+      Jhunjhunwala sees India macro leverage. Damodaran confirms valuation support (10% MoS). Pabrai identifies the Dhandho asymmetry: IPO unlock as a free call option on massive upside.<br>
+      Rare unanimous conviction on a large-cap stock.
+    </div>
+    <div class="tier-row">
+      <div class="tier-arrow">→</div>
+      <div class="tier-text"><strong>BUY — Up to 15% of portfolio (Moderate Bullish sizing)</strong><br>Unanimous signal with moderate individual confidence scores warrants a meaningful but not maximum position. 15% allocation at standard risk levels.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK MANAGER -->
+<div class="section-header">
+  <div class="section-label">Step 3 — Risk Manager</div>
+</div>
+
+<div class="risk-grid">
+  <div class="risk-ok-box">
+    <div class="risk-ok-title">✓ Volatility: LOW</div>
+    <div class="risk-ok-text">Beta 0.24 — among the lowest for any large-cap globally. Annualised σ ≈ 18%. Well below the 40% threshold. No volatility cap triggered.</div>
+  </div>
+  <div class="risk-ok-box">
+    <div class="risk-ok-title">✓ FCF: Positive</div>
+    <div class="risk-ok-text">FCF ₹692B TTM, positive for 5+ years. Green energy capex will pressure FCF over 2026–2028, but current generation covers dividends and debt service comfortably.</div>
+  </div>
+  <div class="risk-neutral-box">
+    <div class="risk-neutral-title">⚡ Capex Cycle Watch</div>
+    <div class="risk-neutral-text">₹5T green energy commitment over 5 years. Will compress free cash flow. Not a flag, but requires active monitoring. FCF yield may drop to 2–3% in peak capex years.</div>
+  </div>
+  <div class="risk-ok-box">
+    <div class="risk-ok-title">✓ Governance: CLEAN</div>
+    <div class="risk-ok-text">SEBI-compliant. No enforcement actions. Promoter holding stable at ~50%. Annual report disclosures meet international standards. No governance veto.</div>
+  </div>
+</div>
+
+<div class="risk-verdict-row">
+  <div class="risk-dot green"></div>
+  <div class="risk-verdict-text">
+    <div class="risk-verdict-title">Risk Color: GREEN — Full Position Permitted</div>
+    <div class="risk-verdict-desc">No hard caps triggered. Beta 0.24 is the lowest in this committee's history of analyses. Clean FCF, clean governance. Green energy capex is a risk to monitor, not a flag. Risk Manager approves up to 15% per the Portfolio Manager recommendation.</div>
+  </div>
+  <div class="risk-cap-box">
+    <div class="risk-cap-label">Max Position</div>
+    <div class="risk-cap-value">15%</div>
+    <div class="risk-cap-sub">of portfolio</div>
+  </div>
+</div>
+
+<!-- SIGNAL FORMAT -->
+<div class="signal-format-box">
+  <div class="sf-title">Standardized Signal Output</div>
+  <div>
+    <span class="sf-kw">Jhunjhunwala Signal:</span> <span class="sf-val-bull">Bullish</span> &nbsp;|&nbsp; <span class="sf-kw">Confidence:</span> 78 &nbsp;|&nbsp; India macro + Jio platform + Retail multi-bagger, price lagging narrative<br>
+    <span class="sf-kw">Damodaran   Signal:</span> <span class="sf-val-bull">Bullish</span> &nbsp;|&nbsp; <span class="sf-kw">Confidence:</span> 65 &nbsp;|&nbsp; DCF IV ₹1,510–1,600, 10% MoS, green capex risk is manageable<br>
+    <span class="sf-kw">Pabrai      Signal:</span> <span class="sf-val-bull">Bullish</span> &nbsp;|&nbsp; <span class="sf-kw">Confidence:</span> 72 &nbsp;|&nbsp; Dhandho setup, IPO unlock is free call option, cloned by smart money<br>
+    <span class="sf-comment">─────────────────────────────────────────────────────────────</span><br>
+    <span class="sf-kw">Committee Signal:</span> <span style="color:#6DC89A">Strong Bullish</span> &nbsp;|&nbsp; <span class="sf-kw">Score:</span> +1.000 &nbsp;|&nbsp; <span class="sf-kw">Risk:</span> GREEN &nbsp;|&nbsp; <span class="sf-kw">Allocation:</span> 15%
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="footer-brand">AI Hedge Fund · github.com/vishalmdi/ai-hedge-fund</div>
+  <div class="footer-disclaimer">For educational and informational purposes only. Not financial advice. Do not make investment decisions based solely on AI-generated output.</div>
+</div>
+
+</body>
+</html>

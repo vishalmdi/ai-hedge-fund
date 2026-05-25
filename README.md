@@ -187,14 +187,19 @@ Live committee runs on real stocks — showing the full workflow from investor v
 | Stock | Committee | Verdict | File |
 |-------|-----------|---------|------|
 | NVIDIA (NVDA) | Buffett + Cathie Wood + Burry | 🔴 Lean Bearish (−0.244) · YELLOW risk · 5% cap | [examples/nvidia-nvda-committee.html](examples/nvidia-nvda-committee.html) |
+| Apple (AAPL) | Buffett + Munger + Lynch | 🟡 Contested (+0.019) · GREEN risk · 10% cap | [examples/apple-aapl-committee.html](examples/apple-aapl-committee.html) |
+| Tesla (TSLA) | Cathie Wood + Ben Graham + Taleb | 🔴 Lean Bearish (−0.347) · YELLOW risk · 5% cap | [examples/tesla-tsla-committee.html](examples/tesla-tsla-committee.html) |
+| Reliance (RELIANCE) | Jhunjhunwala + Damodaran + Pabrai | 🟢 Strong Bullish (+1.000) · GREEN risk · 15% | [examples/reliance-reliance-committee.html](examples/reliance-reliance-committee.html) |
 
-**Key metrics from the NVDA run (May 22, 2026):**
-- Price $215.33 · Market cap $5.22T · FCF $119B · Net margin 62.97%
-- Buffett: Bearish 68 — intrinsic value $74.63, MoS −65%
-- Cathie Wood: Bullish 85 — AI platform in inning 3, $1T+ TAM
-- Burry: Bearish 72 — Cisco 2000 parallel, 64% customer concentration
-- Weighted signal: **−0.244** → Lean Bearish → **AVOID / TRIM**
-- Risk Manager: annualised σ ≈ 58.7%, max position capped at **5%** of portfolio
+**Key metrics from recent committee runs:**
+
+*NVDA (May 22, 2026):* Price $215.33 · Buffett Bearish 68 (IV $74.63) · Cathie Wood Bullish 85 · Burry Bearish 72 → Signal −0.244 · σ 58.7%
+
+*AAPL (May 22, 2026):* Price $308.82 · Buffett Neutral 62 (IV $212) · Munger Bullish 74 · Lynch Bearish 70 (PEG 5.3) → Signal +0.019 · σ 22%
+
+*TSLA (May 22, 2026):* Price $426.01 · Cathie Wood Bullish 80 · Graham Bearish 90 (P/E 414×) · Taleb Bearish 75 → Signal −0.347 · σ 48%
+
+*RELIANCE (May 25, 2026):* Price ₹1,367 · All 3 investors Bullish · Unanimous conviction → Signal +1.000 · Beta 0.24
 
 > Open [examples/](examples/) to browse all analysis files.
 

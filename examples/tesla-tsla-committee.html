@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla — AI Investment Committee Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EBD9;
+    --bg-card: #EDE4CF;
+    --bg-dark: #1C1408;
+    --accent-gold: #8B6914;
+    --accent-gold-light: #C49A27;
+    --accent-red: #C0392B;
+    --accent-green: #1A7A4A;
+    --text-dark: #1A0F00;
+    --text-mid: #4A3520;
+    --text-light: #8B7355;
+    --border: #D4B896;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F2EBD9;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+  }
+  .header-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .header-title span { color: var(--accent-gold); }
+  .header-sub { font-size: 13px; color: var(--text-light); }
+  .header-price-box {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: right;
+    min-width: 180px;
+  }
+  .price-label { font-size: 10px; color: #8B7355; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .price-value { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; color: #F2EBD9; line-height: 1; }
+  .price-change { font-size: 11px; color: #C0392B; margin-top: 4px; font-weight: 600; }
+  .price-date { font-size: 9px; color: #6B5740; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+  .snapshot-bar {
+    display: flex;
+    gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .snap-item {
+    flex: 1;
+    padding: 12px 14px;
+    border-right: 1px solid var(--border);
+  }
+  .snap-item:last-child { border-right: none; }
+  .snap-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 4px; }
+  .snap-value { font-size: 14px; font-weight: 700; color: var(--text-dark); font-family: 'JetBrains Mono', monospace; }
+  .snap-note { font-size: 9px; color: var(--text-light); margin-top: 2px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    margin-top: 32px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+  .investor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .investor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .investor-card-top {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .investor-emoji { font-size: 22px; margin-bottom: 8px; display: block; }
+  .investor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+  .investor-style { font-size: 10px; color: var(--text-light); font-style: italic; }
+  .investor-card-body { padding: 14px 16px; }
+  .framework-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 9px;
+    font-size: 10.5px;
+    color: var(--text-mid);
+    line-height: 1.45;
+  }
+  .framework-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold);
+    flex-shrink: 0;
+    padding-top: 1px;
+    min-width: 56px;
+  }
+  .investor-card-footer {
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .signal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .bearish { background: #FDE8E8; color: #C0392B; border: 1px solid #f5b7b7; }
+  .bullish { background: #E8F5EE; color: #1A7A4A; border: 1px solid #a3d9b8; }
+  .neutral { background: #FEF3CD; color: #8B6914; border: 1px solid #e8d28a; }
+  .confidence-box { text-align: right; }
+  .conf-label { font-size: 9px; color: #8B7355; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .conf-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F2EBD9;
+    line-height: 1;
+  }
+  .conf-unit { font-size: 11px; color: #8B7355; }
+  .key-insight {
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.55;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2A1E08;
+    font-style: italic;
+  }
+  .consensus-box {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .math-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold-light); margin-bottom: 12px; }
+  .math-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.75;
+  }
+  .math-line .lbl { color: var(--accent-gold-light); }
+  .math-line .val { color: #E8D880; }
+  .math-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #3D2E10;
+  }
+  .math-result .highlight { color: var(--accent-gold-light); }
+  .decision-section { display: flex; flex-direction: column; justify-content: center; }
+  .decision-verdict {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .decision-verdict.lean-bearish { color: #E87070; }
+  .decision-detail { font-size: 11px; color: #C4A97A; line-height: 1.6; }
+  .decision-detail strong { color: var(--accent-gold-light); }
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(196,154,39,0.08);
+    border: 1px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .tier-arrow { font-size: 20px; color: var(--accent-gold-light); }
+  .tier-text { font-size: 11px; color: #C4A97A; line-height: 1.45; }
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .risk-flag-box {
+    background: #FDE8E8;
+    border: 1px solid #C0392B;
+    border-left: 4px solid #C0392B;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-flag-title { font-size: 11px; font-weight: 700; color: #C0392B; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-flag-text { font-size: 10.5px; color: #7A2020; line-height: 1.5; }
+  .risk-ok-box {
+    background: #E8F5EE;
+    border: 1px solid #1A7A4A;
+    border-left: 4px solid #1A7A4A;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-ok-title { font-size: 11px; font-weight: 700; color: #1A7A4A; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-ok-text { font-size: 10.5px; color: #1A5A30; line-height: 1.5; }
+  .risk-verdict-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .risk-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .risk-dot.yellow { background: #D97706; box-shadow: 0 0 12px rgba(217,119,6,0.5); }
+  .risk-dot.red { background: #C0392B; box-shadow: 0 0 12px rgba(192,57,43,0.5); }
+  .risk-verdict-text { flex: 1; }
+  .risk-verdict-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+  .risk-verdict-desc { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+  .risk-cap-box {
+    background: var(--bg-dark);
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .risk-cap-label { font-size: 9px; color: #8B7355; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .risk-cap-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #D97706;
+    line-height: 1;
+  }
+  .risk-cap-sub { font-size: 10px; color: #8B7355; margin-top: 2px; }
+  .signal-format-box {
+    background: var(--bg-dark);
+    border: 1px solid #3D2E10;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .sf-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); margin-bottom: 10px; }
+  .sf-kw { color: var(--accent-gold-light); font-weight: 600; }
+  .sf-val-bear { color: #E87070; }
+  .sf-val-bull { color: #6DC89A; }
+  .sf-comment { color: #5A4830; }
+  .page-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand { font-size: 11px; color: var(--text-light); font-weight: 600; }
+  .footer-disclaimer { font-size: 9.5px; color: #A09070; font-style: italic; max-width: 500px; text-align: right; line-height: 1.4; }
+  .install-bar {
+    background: var(--bg-dark);
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .install-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #8B7355; flex-shrink: 0; }
+  .install-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-gold-light);
+    font-weight: 600;
+    flex: 1;
+  }
+  .install-tag { font-size: 10px; color: #5A4830; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="header-left">
+    <div class="header-eyebrow">AI Investment Committee · Live Analysis</div>
+    <div class="header-title">Tesla<br><span>Inc.</span></div>
+    <div class="header-sub">NASDAQ: TSLA &nbsp;·&nbsp; 3 Investors &nbsp;·&nbsp; May 22, 2026</div>
+  </div>
+  <div class="header-price-box">
+    <div class="price-label">Closing Price</div>
+    <div class="price-value">$426.01</div>
+    <div class="price-change">▲ +58% from 52W low</div>
+    <div class="price-date">As of May 22, 2026 · NASDAQ close</div>
+  </div>
+</div>
+
+<!-- SNAPSHOT BAR -->
+<div class="snapshot-bar">
+  <div class="snap-item">
+    <div class="snap-label">Market Cap</div>
+    <div class="snap-value">$1.60T</div>
+    <div class="snap-note">World's largest EV maker</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">P/E (TTM)</div>
+    <div class="snap-value">414×</div>
+    <div class="snap-note">Fwd P/E: 198×</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Revenue (TTM)</div>
+    <div class="snap-value">$97.9B</div>
+    <div class="snap-note">Flat since FY2023</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Net Income</div>
+    <div class="snap-value">$3.8B</div>
+    <div class="snap-note">Down from $15B (FY23)</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Op Margin</div>
+    <div class="snap-value">5.00%</div>
+    <div class="snap-note">Net margin: 4.01%</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Beta</div>
+    <div class="snap-value">1.79</div>
+    <div class="snap-note">52W: $273 – $499</div>
+  </div>
+</div>
+
+<!-- INSTALL BAR -->
+<div class="install-bar">
+  <div class="install-label">Run This Analysis</div>
+  <div class="install-cmd">npx skills add vishalmdi/ai-hedge-fund --all -g</div>
+  <div class="install-tag">then /cathie-wood · /ben-graham · /nassim-taleb</div>
+</div>
+
+<!-- INVESTOR VOTES -->
+<div class="section-header">
+  <div class="section-label">Step 1 — The Committee Votes</div>
+</div>
+
+<div class="investor-grid">
+
+  <!-- CATHIE WOOD -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🚀</span>
+      <div class="investor-name">Cathie Wood</div>
+      <div class="investor-style">Disruption · Platform Economics · 5-Year Horizon</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Platform</span>
+        Tesla is not a car company. FSD + Robotaxi creates a recurring-revenue, software-margin platform.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">TAM</span>
+        Autonomous mobility TAM: $10T+ by 2030. Tesla has the most real-world miles trained — 10× nearest competitor.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Optimus</span>
+        Humanoid robotics at $20K/unit at scale. One million units = $20B revenue at 50%+ margins. This alone justifies the valuation.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Energy</span>
+        Megapack business growing 60%+ YoY. Higher margins than vehicles. Underappreciated in consensus models.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">5Y View</span>
+        ARK target: $2,000+/share by 2029 (base). The current price is an entry opportunity, not a valuation problem.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bullish">🟢 Bullish</div>
+        <div class="key-insight">"Tesla is not a car company any more than Amazon was a bookstore. The market is pricing the rearview mirror."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">80<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEN GRAHAM -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">📚</span>
+      <div class="investor-name">Ben Graham</div>
+      <div class="investor-style">Net-Net · NCAV · Balance Sheet Conservatism</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">P/E</span>
+        P/E of 414× is not a valuation. It is speculation. Graham's ceiling for any stock is 25× earnings.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">NCAV</span>
+        Total assets $122B, total liabilities $60B. Book value ~$62B. Price-to-book: 25.8×. No margin of safety.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Earnings</span>
+        Net income fell from $15B → $7B → $3.8B in 3 years. Deteriorating, not expanding. Classic value trap signal.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Graham #</span>
+        Graham Number = √(22.5 × EPS $1.09 × BV/share ~$16.5) ≈ <strong>$20.12</strong>. Market: $426. Premium: 2,017%.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Verdict</span>
+        The business is real but it has reached the outer limits of what any balance sheet can justify. Avoid completely.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bearish">🔴 Bearish</div>
+        <div class="key-insight">"A stock trading at 414 times earnings is not an investment. It is a lottery ticket with a $1.6 trillion price tag."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">90<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NASSIM TALEB -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🎲</span>
+      <div class="investor-name">Nassim Taleb</div>
+      <div class="investor-style">Fragility · Tail Risk · Antifragility · Black Swan</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Fragility</span>
+        Tesla's valuation is entirely dependent on FSD and Robotaxi delivering. One regulatory setback = catastrophic drawdown.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Tail Risk</span>
+        Beta 1.79 with P/E 414×. The downside tail is asymmetric: if growth fails to materialize, stock could fall 80%+.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Key Person</span>
+        Musk concentration risk is a non-linear tail event. Political exposure, Twitter distraction, regulatory targeting — each a black swan trigger.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Option</span>
+        If you believe in Tesla's long-term thesis, buy calls with defined loss rather than the stock. Optionality without ruin.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Verdict</span>
+        Do not bet the portfolio on narrative. The payoff is real but so is the ruin probability. Sizing must be minimal.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bearish">🔴 Bearish</div>
+        <div class="key-insight">"The risk is not that Tesla fails to deliver. The risk is that they almost deliver — and the market reprices the gap."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">75<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- WEIGHTED CONSENSUS -->
+<div class="section-header">
+  <div class="section-label">Step 2 — Weighted Consensus</div>
+</div>
+
+<div class="consensus-box">
+  <div class="math-section">
+    <div class="math-title">Signal Computation</div>
+    <div class="math-line"><span class="lbl">Cathie Wood</span> Bullish (+1) × <span class="val">80</span> = +80</div>
+    <div class="math-line"><span class="lbl">Ben Graham </span> Bearish (−1) × <span class="val">90</span> = −90</div>
+    <div class="math-line"><span class="lbl">Taleb      </span> Bearish (−1) × <span class="val">75</span> = −75</div>
+    <div class="math-line" style="margin-top:8px;color:#6B5740">─────────────────────────</div>
+    <div class="math-line"><span class="lbl">Numerator  </span> <span class="val">80 − 90 − 75 = −85</span></div>
+    <div class="math-line"><span class="lbl">Denominator</span> <span class="val">80 + 90 + 75 = 245</span></div>
+    <div class="math-result">Weighted Signal = <span class="highlight">−85 / 245 = −0.347</span></div>
+  </div>
+  <div class="decision-section">
+    <div class="decision-verdict lean-bearish">Lean Bearish</div>
+    <div class="decision-detail">
+      Score <strong>−0.347</strong> falls in the <strong>−0.20 to −0.50 Lean Bearish tier</strong>.<br>
+      Two of three investors flag extreme valuation risk. Cathie's thesis is compelling but requires perfect execution across FSD, Robotaxi, and Optimus simultaneously.<br>
+      The downside tail is severe; the upside requires narrative to become reality.
+    </div>
+    <div class="tier-row">
+      <div class="tier-arrow">→</div>
+      <div class="tier-text"><strong>AVOID / TRIM (up to 5% if high conviction)</strong><br>Do not initiate at current valuation. If holding, consider trimming. High-conviction bulls: size ≤5% with defined-risk structures.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK MANAGER -->
+<div class="section-header">
+  <div class="section-label">Step 3 — Risk Manager</div>
+</div>
+
+<div class="risk-grid">
+  <div class="risk-flag-box">
+    <div class="risk-flag-title">⚠ Volatility: HIGH</div>
+    <div class="risk-flag-text">Beta 1.79. Annualised σ ≈ 48%. Exceeds the 40% high-volatility threshold. Hard cap triggered: maximum 5% of portfolio.</div>
+  </div>
+  <div class="risk-flag-box">
+    <div class="risk-flag-title">⚠ Earnings Deterioration</div>
+    <div class="risk-flag-text">Net income declined 75% from FY2023 peak ($15B → $3.8B). Not a temporary dip — three consecutive years of compression. Elevated monitoring required.</div>
+  </div>
+  <div class="risk-ok-box">
+    <div class="risk-ok-title">✓ FCF: Positive</div>
+    <div class="risk-ok-text">FCF remains positive (est. $3–4B TTM). Not a FCF flag trigger. Balance sheet has $16B+ cash. Near-term solvency risk: minimal.</div>
+  </div>
+  <div class="risk-flag-box">
+    <div class="risk-flag-title">⚠ Key Person Risk</div>
+    <div class="risk-flag-text">Musk's political exposure and Twitter/X distraction create non-standard governance risk. No SEC enforcement yet, but concentration risk warrants smaller sizing.</div>
+  </div>
+</div>
+
+<div class="risk-verdict-row">
+  <div class="risk-dot yellow"></div>
+  <div class="risk-verdict-text">
+    <div class="risk-verdict-title">Risk Color: YELLOW — Hard Cap Triggered</div>
+    <div class="risk-verdict-desc">Volatility &gt;40% triggers the 5% position cap regardless of analyst signals. Key person risk and earnings deterioration reinforce the cap. Final allocation: min(Portfolio Manager %, 5%).</div>
+  </div>
+  <div class="risk-cap-box">
+    <div class="risk-cap-label">Max Position</div>
+    <div class="risk-cap-value">5%</div>
+    <div class="risk-cap-sub">of portfolio (hard cap)</div>
+  </div>
+</div>
+
+<!-- SIGNAL FORMAT -->
+<div class="signal-format-box">
+  <div class="sf-title">Standardized Signal Output</div>
+  <div>
+    <span class="sf-kw">Cathie Wood Signal:</span> <span class="sf-val-bull">Bullish</span>  &nbsp;|&nbsp; <span class="sf-kw">Confidence:</span> 80 &nbsp;|&nbsp; FSD + Robotaxi + Optimus = platform company; TAM $10T+<br>
+    <span class="sf-kw">Ben Graham Signal:</span>  <span class="sf-val-bear">Bearish</span>  &nbsp;|&nbsp; <span class="sf-kw">Confidence:</span> 90 &nbsp;|&nbsp; P/E 414×, Graham Number $20 vs $426, earnings deteriorating<br>
+    <span class="sf-kw">Taleb     Signal:</span>  <span class="sf-val-bear">Bearish</span>  &nbsp;|&nbsp; <span class="sf-kw">Confidence:</span> 75 &nbsp;|&nbsp; Fragile thesis, key-person tail risk, asymmetric downside<br>
+    <span class="sf-comment">─────────────────────────────────────────────────────────────</span><br>
+    <span class="sf-kw">Committee Signal:</span> <span style="color:#E87070">Lean Bearish</span> &nbsp;|&nbsp; <span class="sf-kw">Score:</span> −0.347 &nbsp;|&nbsp; <span class="sf-kw">Risk:</span> YELLOW &nbsp;|&nbsp; <span class="sf-kw">Cap:</span> 5%
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="footer-brand">AI Hedge Fund · github.com/vishalmdi/ai-hedge-fund</div>
+  <div class="footer-disclaimer">For educational and informational purposes only. Not financial advice. Do not make investment decisions based solely on AI-generated output.</div>
+</div>
+
+</body>
+</html>
