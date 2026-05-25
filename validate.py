@@ -21,7 +21,7 @@ import re
 
 REQUIRED_SECTIONS = ["## Data Sources", "## Disclaimer"]
 
-SKIP_DIRS = {"references", ".github", "__pycache__"}
+SKIP_DIRS = {"references", ".github", "__pycache__", "examples"}
 
 
 def parse_frontmatter(content):

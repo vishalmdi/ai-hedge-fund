@@ -180,6 +180,26 @@ Then run /portfolio-manager: Portfolio $50,000. No position. Drawdown 0%.
 
 ---
 
+## Example Analyses
+
+Live committee runs on real stocks — showing the full workflow from investor votes → weighted consensus → Risk Manager verdict.
+
+| Stock | Committee | Verdict | File |
+|-------|-----------|---------|------|
+| NVIDIA (NVDA) | Buffett + Cathie Wood + Burry | 🔴 Lean Bearish (−0.244) · YELLOW risk · 5% cap | [examples/nvidia-nvda-committee.html](examples/nvidia-nvda-committee.html) |
+
+**Key metrics from the NVDA run (May 22, 2026):**
+- Price $215.33 · Market cap $5.22T · FCF $119B · Net margin 62.97%
+- Buffett: Bearish 68 — intrinsic value $74.63, MoS −65%
+- Cathie Wood: Bullish 85 — AI platform in inning 3, $1T+ TAM
+- Burry: Bearish 72 — Cisco 2000 parallel, 64% customer concentration
+- Weighted signal: **−0.244** → Lean Bearish → **AVOID / TRIM**
+- Risk Manager: annualised σ ≈ 58.7%, max position capped at **5%** of portfolio
+
+> Open [examples/](examples/) to browse all analysis files.
+
+---
+
 ## Data Sources — Free Only
 
 All skills use only free, publicly available data. No API keys, no subscriptions.

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NVIDIA — AI Investment Committee Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EBD9;
+    --bg-card: #EDE4CF;
+    --bg-dark: #1C1408;
+    --accent-gold: #8B6914;
+    --accent-gold-light: #C49A27;
+    --accent-red: #C0392B;
+    --accent-green: #1A7A4A;
+    --text-dark: #1A0F00;
+    --text-mid: #4A3520;
+    --text-light: #8B7355;
+    --border: #D4B896;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #F2EBD9;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* HEADER */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+  }
+  .header-left {}
+  .header-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .header-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .header-title span { color: var(--accent-gold); }
+  .header-sub { font-size: 13px; color: var(--text-light); }
+  .header-price-box {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: right;
+    min-width: 180px;
+  }
+  .price-label { font-size: 10px; color: #8B7355; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .price-value { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; color: #F2EBD9; line-height: 1; }
+  .price-change { font-size: 11px; color: #C0392B; margin-top: 4px; font-weight: 600; }
+  .price-date { font-size: 9px; color: #6B5740; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+
+  /* SNAPSHOT BAR */
+  .snapshot-bar {
+    display: flex;
+    gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  .snap-item {
+    flex: 1;
+    padding: 12px 14px;
+    border-right: 1px solid var(--border);
+  }
+  .snap-item:last-child { border-right: none; }
+  .snap-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 4px; }
+  .snap-value { font-size: 14px; font-weight: 700; color: var(--text-dark); font-family: 'JetBrains Mono', monospace; }
+  .snap-note { font-size: 9px; color: var(--text-light); margin-top: 2px; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    margin-top: 32px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  /* INVESTOR CARDS */
+  .investor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .investor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .investor-card-top {
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .investor-emoji { font-size: 22px; margin-bottom: 8px; display: block; }
+  .investor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+  }
+  .investor-style { font-size: 10px; color: var(--text-light); font-style: italic; }
+  .investor-card-body { padding: 14px 16px; }
+  .framework-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 9px;
+    font-size: 10.5px;
+    color: var(--text-mid);
+    line-height: 1.45;
+  }
+  .framework-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-gold);
+    flex-shrink: 0;
+    padding-top: 1px;
+    min-width: 56px;
+  }
+  .investor-card-footer {
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .signal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .bearish { background: #FDE8E8; color: #C0392B; border: 1px solid #f5b7b7; }
+  .bullish { background: #E8F5EE; color: #1A7A4A; border: 1px solid #a3d9b8; }
+  .neutral { background: #FEF3CD; color: #8B6914; border: 1px solid #e8d28a; }
+  .confidence-box { text-align: right; }
+  .conf-label { font-size: 9px; color: #8B7355; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .conf-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F2EBD9;
+    line-height: 1;
+  }
+  .conf-unit { font-size: 11px; color: #8B7355; }
+
+  /* KEY INSIGHT */
+  .key-insight {
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.55;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #2A1E08;
+    font-style: italic;
+  }
+
+  /* MATH BOX */
+  .consensus-box {
+    background: var(--bg-dark);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .math-section {}
+  .math-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold-light); margin-bottom: 12px; }
+  .math-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.75;
+  }
+  .math-line .lbl { color: var(--accent-gold-light); }
+  .math-line .val { color: #E8D880; }
+  .math-result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #3D2E10;
+  }
+  .math-result .highlight { color: var(--accent-gold-light); }
+
+  .decision-section { display: flex; flex-direction: column; justify-content: center; }
+  .decision-verdict {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: #D97706;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .decision-detail { font-size: 11px; color: #C4A97A; line-height: 1.6; }
+  .decision-detail strong { color: var(--accent-gold-light); }
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(196,154,39,0.08);
+    border: 1px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .tier-arrow { font-size: 20px; color: var(--accent-gold-light); }
+  .tier-text { font-size: 11px; color: #C4A97A; line-height: 1.45; }
+
+  /* RISK MANAGER */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .risk-flag-box {
+    background: #FDE8E8;
+    border: 1px solid #C0392B;
+    border-left: 4px solid #C0392B;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-flag-title { font-size: 11px; font-weight: 700; color: #C0392B; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-flag-text { font-size: 10.5px; color: #7A2020; line-height: 1.5; }
+  .risk-ok-box {
+    background: #E8F5EE;
+    border: 1px solid #1A7A4A;
+    border-left: 4px solid #1A7A4A;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .risk-ok-title { font-size: 11px; font-weight: 700; color: #1A7A4A; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .risk-ok-text { font-size: 10.5px; color: #1A5A30; line-height: 1.5; }
+  .risk-verdict-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .risk-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .risk-dot.yellow { background: #D97706; box-shadow: 0 0 12px rgba(217,119,6,0.5); }
+  .risk-verdict-text { flex: 1; }
+  .risk-verdict-title { font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+  .risk-verdict-desc { font-size: 11px; color: var(--text-mid); line-height: 1.5; }
+  .risk-cap-box {
+    background: var(--bg-dark);
+    border-radius: 8px;
+    padding: 14px 18px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .risk-cap-label { font-size: 9px; color: #8B7355; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .risk-cap-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #D97706;
+    line-height: 1;
+  }
+  .risk-cap-sub { font-size: 10px; color: #8B7355; margin-top: 2px; }
+
+  /* SIGNAL FORMAT */
+  .signal-format-box {
+    background: var(--bg-dark);
+    border: 1px solid #3D2E10;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #C4A97A;
+    line-height: 1.75;
+    margin-top: 20px;
+  }
+  .sf-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); margin-bottom: 10px; }
+  .sf-kw { color: var(--accent-gold-light); font-weight: 600; }
+  .sf-val-bear { color: #E87070; }
+  .sf-val-bull { color: #6DC89A; }
+  .sf-comment { color: #5A4830; }
+
+  /* FOOTER */
+  .page-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand { font-size: 11px; color: var(--text-light); font-weight: 600; }
+  .footer-disclaimer { font-size: 9.5px; color: #A09070; font-style: italic; max-width: 500px; text-align: right; line-height: 1.4; }
+
+  /* INSTALL BAR */
+  .install-bar {
+    background: var(--bg-dark);
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .install-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #8B7355; flex-shrink: 0; }
+  .install-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-gold-light);
+    font-weight: 600;
+    flex: 1;
+  }
+  .install-tag {
+    font-size: 10px;
+    color: #5A4830;
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="header-left">
+    <div class="header-eyebrow">AI Investment Committee · Live Analysis</div>
+    <div class="header-title">NVIDIA<br><span>Corporation</span></div>
+    <div class="header-sub">NASDAQ: NVDA &nbsp;·&nbsp; 3 Investors &nbsp;·&nbsp; May 22, 2026</div>
+  </div>
+  <div class="header-price-box">
+    <div class="price-label">Closing Price</div>
+    <div class="price-value">$215.33</div>
+    <div class="price-change">▼ −1.90% today</div>
+    <div class="price-date">As of May 22, 2026 · NYSE close</div>
+  </div>
+</div>
+
+<!-- SNAPSHOT BAR -->
+<div class="snapshot-bar">
+  <div class="snap-item">
+    <div class="snap-label">Market Cap</div>
+    <div class="snap-value">$5.22T</div>
+    <div class="snap-note">Largest AI chipmaker</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">P/E (TTM)</div>
+    <div class="snap-value">32.98×</div>
+    <div class="snap-note">Fwd P/E: 21.59×</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">FCF (TTM)</div>
+    <div class="snap-value">$119B</div>
+    <div class="snap-note">P/FCF: 43.9×</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Revenue (FY26)</div>
+    <div class="snap-value">$215.9B</div>
+    <div class="snap-note">+65% YoY</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Net Margin</div>
+    <div class="snap-value">62.97%</div>
+    <div class="snap-note">Op. margin: 64%</div>
+  </div>
+  <div class="snap-item">
+    <div class="snap-label">Beta</div>
+    <div class="snap-value">2.24</div>
+    <div class="snap-note">52W: $129 – $237</div>
+  </div>
+</div>
+
+<!-- INVESTOR VOTES -->
+<div class="section-header">
+  <div class="section-label">Step 1 — The Committee Votes</div>
+</div>
+
+<div class="investor-grid">
+
+  <!-- WARREN BUFFETT -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🎩</span>
+      <div class="investor-name">Warren Buffett</div>
+      <div class="investor-style">Moat · Owner Earnings DCF · Margin of Safety</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Moat</span>
+        CUDA ecosystem (4M+ developers, 40K apps) — 15 years of lock-in. Near-unassailable in AI training.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Mgmt</span>
+        Buybacks ✓ · Debt-free (D/E: 0.06) ✓ · Strong capital allocation
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">DCF</span>
+        FCF TTM $119B. Stage 1: 8% growth / 10% discount. Stage 2: 4%. Terminal: 2.5%.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">IV/Share</span>
+        Intrinsic value ≈ <strong>$74.63</strong> vs market $215.33. Margin of safety: <strong>−65%</strong>
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Risk</span>
+        AI capex is cyclical. Revenue tripled in 3 years — reversion risk is real. CoC: marginal.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bearish">🔴 Bearish</div>
+        <div class="key-insight">"Exceptional business. Absurd price. Even great companies can be bad investments."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">68<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATHIE WOOD -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🚀</span>
+      <div class="investor-name">Cathie Wood</div>
+      <div class="investor-style">Disruption · Platform Economics · 5-Year Horizon</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Platform</span>
+        CUDA is the world's AI development standard. Developer lock-in creates compounding network effects.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">TAM</span>
+        AI compute TAM heading to $1T+ by 2030. NVIDIA owns the dominant platform layer.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Revenue</span>
+        $27B → $216B in 3 years. 100% CAGR. Early innings of AI infrastructure build-out.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Margins</span>
+        74% gross margin with pricing power intact. Software and services layer expanding (CUDA, NIM).
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">5Y View</span>
+        $400B+ revenue possible by FY2030. At 25× FCF, $6T+ market cap. Price is fair to low.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bullish">🟢 Bullish</div>
+        <div class="key-insight">"You don't value transformational platforms on today's earnings. We are in inning 3 of AI."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">85<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MICHAEL BURRY -->
+  <div class="investor-card">
+    <div class="investor-card-top">
+      <span class="investor-emoji">🔍</span>
+      <div class="investor-name">Michael Burry</div>
+      <div class="investor-style">Deep Value · Balance Sheet Forensics · Contrarian</div>
+    </div>
+    <div class="investor-card-body">
+      <div class="framework-item">
+        <span class="framework-label">Valuation</span>
+        P/FCF 44× on cyclical-driven FCF. Priced for decades of sustained dominance.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Concentration</span>
+        Top 3 customers = 64% of revenue (30% + 18% + 16%). One capex pause = revenue cliff.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Parallel</span>
+        Cisco 2000: $500B infra bubble. NVDA 2026: $5.22T. Infra build-outs always overshoot.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Custom ASICs</span>
+        Google TPU, Amazon Trainium, Microsoft Maia, Meta MTIA — all eating into NVIDIA's margin.
+      </div>
+      <div class="framework-item">
+        <span class="framework-label">Reflexivity</span>
+        VC → AI startups → NVIDIA spend → NVIDIA earnings → stock up → more VC. Circular.
+      </div>
+    </div>
+    <div class="investor-card-footer">
+      <div>
+        <div class="signal-badge bearish">🔴 Bearish</div>
+        <div class="key-insight">"Everyone's getting rich selling picks and shovels. The gold rush always ends."</div>
+      </div>
+      <div class="confidence-box">
+        <div class="conf-label">Confidence</div>
+        <div class="conf-value">72<span class="conf-unit">/100</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PORTFOLIO MANAGER -->
+<div class="section-header">
+  <div class="section-label">Step 2 — Portfolio Manager Synthesis</div>
+</div>
+
+<div class="consensus-box">
+  <div class="math-section">
+    <div class="math-title">Confidence-Weighted Consensus</div>
+    <div class="math-line"><span class="lbl">Formula:</span> Σ(signal × confidence) / Σ(confidence)</div>
+    <div class="math-line"><span class="lbl">Signals:</span> Bullish = +1 · Neutral = 0 · Bearish = −1</div>
+    <div class="math-line" style="margin-top:10px;">
+      <span class="lbl">Buffett: </span><span class="val">−1 × 68 = −68</span>
+    </div>
+    <div class="math-line">
+      <span class="lbl">C. Wood: </span><span class="val">+1 × 85 = +85</span>
+    </div>
+    <div class="math-line">
+      <span class="lbl">Burry:   </span><span class="val">−1 × 72 = −72</span>
+    </div>
+    <div class="math-line" style="margin-top:6px; border-top:1px solid #3D2E10; padding-top:8px;">
+      <span class="lbl">Numerator: </span><span class="val">−68 + 85 − 72 = −55</span>
+    </div>
+    <div class="math-line">
+      <span class="lbl">Denominator: </span><span class="val">68 + 85 + 72 = 225</span>
+    </div>
+    <div class="math-result">
+      Weighted signal = <span class="highlight">−55 / 225 = −0.244</span>
+    </div>
+  </div>
+
+  <div class="decision-section">
+    <div class="math-title">Position Decision</div>
+    <div class="decision-verdict">AVOID</div>
+    <div class="decision-detail">
+      Signal <strong>−0.244</strong> falls in the <strong>Lean Bearish</strong> tier (−0.5 to −0.2).<br><br>
+      Two of three investors see overvaluation. The lone bull (Cathie Wood) has the highest confidence — keeping this from a strong bearish call.<br><br>
+      For fresh capital: <strong>No new position.</strong> For existing holders: <strong>Consider trimming on strength.</strong>
+    </div>
+    <div class="tier-row">
+      <div class="tier-arrow">⚖️</div>
+      <div class="tier-text">
+        <strong style="color:#F2EBD9;">Lean Bearish (−0.5 to −0.2)</strong><br>
+        <span>Avoid initiating · Reduce on strength · Wait for better entry</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RISK MANAGER -->
+<div class="section-header">
+  <div class="section-label">Step 3 — Risk Manager Hard Caps</div>
+</div>
+
+<div class="risk-grid">
+  <div class="risk-flag-box">
+    <div class="risk-flag-title">⚠️ Flag 1 — Extreme Volatility</div>
+    <div class="risk-flag-text">
+      52W range: $129.16 – $236.54. Annualised σ ≈ <strong>58.7%</strong> (very high tier: 40–60%).<br>
+      → Maximum position <strong>capped at 5%</strong> of portfolio regardless of analyst signals.
+    </div>
+  </div>
+  <div class="risk-flag-box">
+    <div class="risk-flag-title">⚠️ Flag 2 — Customer Concentration</div>
+    <div class="risk-flag-text">
+      Top 3 customers = <strong>64% of revenue</strong> (30% + 18% + 16% per SEC 10-Q).<br>
+      → Concentration flag active. One capex cycle reversal = severe revenue impact.
+    </div>
+  </div>
+  <div class="risk-ok-box">
+    <div class="risk-ok-title">✓ FCF — No Cap Triggered</div>
+    <div class="risk-ok-text">
+      FCF positive and accelerating: $27B → $61B → $97B → $119B (TTM). Three consecutive positive years with no negative FCF flag.
+    </div>
+  </div>
+  <div class="risk-ok-box">
+    <div class="risk-ok-title">✓ Governance — No Flags</div>
+    <div class="risk-ok-text">
+      No active SEC enforcement orders. Debt-to-equity 0.063 (effectively debt-free). No active short squeeze or fraud allegations.
+    </div>
+  </div>
+</div>
+
+<div class="risk-verdict-row">
+  <div class="risk-dot yellow"></div>
+  <div class="risk-verdict-text">
+    <div class="risk-verdict-title">Risk Status: YELLOW — Two flags active</div>
+    <div class="risk-verdict-desc">Even with a hypothetical bullish committee: volatility cap limits max exposure to 5% of portfolio. Analyst signals control direction. Risk Manager controls size. For a $50,000 portfolio, maximum NVDA exposure = <strong>$2,500</strong>.</div>
+  </div>
+  <div class="risk-cap-box">
+    <div class="risk-cap-label">Max Position</div>
+    <div class="risk-cap-value">5%</div>
+    <div class="risk-cap-sub">of portfolio value</div>
+  </div>
+</div>
+
+<!-- SIGNAL FORMAT OUTPUT -->
+<div class="signal-format-box">
+  <div class="sf-title">Committee Signal Output — Machine-Readable Format</div>
+  <span class="sf-kw">Buffett: </span><span class="sf-val-bear">Bearish</span> · Confidence: 68 · "Intrinsic value $74 vs market $215. MoS: −65%."<br>
+  <span class="sf-kw">C. Wood: </span><span class="sf-val-bull">Bullish</span>&nbsp; · Confidence: 85 · "AI platform in inning 3. $1T+ TAM. Price is fair."<br>
+  <span class="sf-kw">Burry:   </span><span class="sf-val-bear">Bearish</span> · Confidence: 72 · "Cisco 2000 parallel. 64% customer concentration. Reflexivity risk."<br>
+  <br>
+  <span class="sf-kw">Portfolio Mgr: </span>Weighted signal = −0.244 → <span class="sf-val-bear">Lean Bearish</span> → <span style="color:#F2EBD9; font-weight:600;">AVOID / TRIM</span><br>
+  <span class="sf-kw">Risk Mgr:     </span>Status = YELLOW · Max position = <span style="color:#D97706; font-weight:600;">5% of portfolio</span>
+</div>
+
+<!-- INSTALL BAR -->
+<div class="install-bar" style="margin-top: 28px;">
+  <div class="install-label">Run this yourself →</div>
+  <div class="install-cmd">npx skills add vishalmdi/ai-hedge-fund --all -g</div>
+  <div class="install-tag">github.com/vishalmdi/ai-hedge-fund</div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="footer-brand">Vishal Jaiswal · jaiswal-vishal.vercel.app</div>
+  <div class="footer-disclaimer">Educational and informational purposes only. Not financial advice. All analysis is illustrative. Do not make investment decisions based solely on AI-generated output.</div>
+</div>
+
+</body>
+</html>
